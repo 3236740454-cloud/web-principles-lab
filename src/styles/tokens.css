@@ -1,0 +1,68 @@
+/*
+ * C4 · 设计 token（视觉契约的唯一真相）
+ * 与 contracts/index.ts 的 TOKENS 一一对应。改一边必须改另一边。
+ *
+ * 三色语义固定，全站不串：
+ *   青 = 你（客户端 / 起点）
+ *   琥珀 = 路上（网络 / 一个个包）
+ *   朱红 = 对面（服务端 / 终点）
+ *
+ * 圆角恒为 0。这套课包的审美是硬边、直角、细线，不要圆角卡片。
+ */
+
+:root {
+  /* 底 */
+  --ink-900: #0c0d0b;
+  --ink-800: #141512;
+  --ink-700: #1c1e19;
+  --ink-600: #262822;
+
+  /* 线 */
+  --line: rgba(240, 235, 226, 0.12);
+  --line-strong: rgba(240, 235, 226, 0.26);
+
+  /* 字 */
+  --paper: #f0ebe2;
+  --paper-2: rgba(240, 235, 226, 0.75);
+  --paper-3: rgba(240, 235, 226, 0.46);
+  --paper-4: rgba(240, 235, 226, 0.28);
+
+  /* 语义三色 */
+  --jade: #5e9c8b;
+  --amber: #dfa23d;
+  --accent: #c8452d;
+
+  /* 状态 */
+  --ok: #6f9c6a;
+  --warn: var(--amber);
+  --danger: var(--accent);
+
+  /* 字体 */
+  --font-display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* 间距（4 基数） */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* 版式尺度 */
+  --fs-hero: clamp(38px, 7vw, 76px);
+  --fs-h1: clamp(26px, 4vw, 38px);
+  --fs-h2: 20px;
+  --fs-h3: 17px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-tiny: 12px;
+
+  --radius: 0;
+
+  --maxw: 1180px;
+  --readw: 68ch;
+}

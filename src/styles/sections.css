@@ -1,0 +1,169 @@
+/* 章节正文样式。与 SectionRenderer 一一对应。 */
+
+.sec-h3 {
+  font-size: var(--fs-h2);
+  margin: var(--s6) 0 var(--s3);
+}
+
+.sec-p {
+  color: var(--paper-2);
+  margin-bottom: var(--s4);
+}
+
+.sec-lead {
+  color: var(--paper);
+  font-size: var(--fs-h3);
+  margin-bottom: var(--s4);
+}
+
+/* 类比的映射表：比正文窄一点，别抢视觉重心 */
+.sec-analogy-map {
+  margin-bottom: var(--s4);
+}
+
+.sec-breaks {
+  border-top: 1px dashed var(--line-strong);
+  padding-top: var(--s3);
+  font-size: var(--fs-small);
+  color: var(--paper-3);
+}
+.sec-breaks-tag {
+  display: inline-block;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  margin-right: var(--s2);
+}
+
+/* ---------------------------------------------------------------- steps */
+.sec-steps ol {
+  list-style: none;
+  counter-reset: step;
+  border-left: 1px solid var(--line);
+  margin-left: 3px;
+}
+.sec-steps li {
+  position: relative;
+  padding: 0 0 var(--s5) var(--s5);
+}
+.sec-steps li:last-child {
+  padding-bottom: 0;
+}
+.sec-steps li::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+.sec-step-label {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  color: var(--paper);
+  font-weight: 600;
+}
+.sec-step-no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.sec-step-detail {
+  margin-top: var(--s2);
+  color: var(--paper-3);
+  font-size: var(--fs-small);
+  max-width: var(--readw);
+}
+
+/* ---------------------------------------------------------------- figure */
+.sec-figure {
+  margin: var(--s5) 0;
+}
+.sec-caption {
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.12em;
+  color: var(--paper-3);
+  margin-bottom: var(--s2);
+}
+.sec-note {
+  margin-top: var(--s2);
+  font-size: var(--fs-small);
+  color: var(--paper-3);
+}
+.sec-diagram:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- myth */
+.sec-myth-wrong {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  color: var(--paper-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  margin: var(--s3) 0 var(--s4);
+}
+.sec-myth-right {
+  color: var(--paper);
+}
+.sec-myth-tag {
+  display: inline-block;
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0 5px;
+  margin-right: var(--s2);
+  vertical-align: 2px;
+}
+.sec-myth-why {
+  margin-top: var(--s3);
+  color: var(--paper-3);
+  font-size: var(--fs-small);
+}
+
+/* ---------------------------------------------------------------- checkpoint */
+.sec-checkpoint {
+  border: 1px solid var(--line);
+  background: var(--ink-800);
+  margin: var(--s5) 0;
+}
+.sec-checkpoint summary {
+  cursor: pointer;
+  padding: var(--s4) var(--s5);
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  color: var(--paper);
+  list-style: none;
+}
+.sec-checkpoint summary::-webkit-details-marker {
+  display: none;
+}
+.sec-checkpoint summary::after {
+  content: "展开";
+  margin-left: auto;
+  font-size: var(--fs-tiny);
+  color: var(--paper-3);
+  letter-spacing: 0.1em;
+}
+.sec-checkpoint[open] summary::after {
+  content: "收起";
+}
+.sec-cp-tag {
+  flex: 0 0 auto;
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  padding: 0 5px;
+}
+.sec-cp-answer {
+  border-top: 1px solid var(--line);
+  padding: var(--s4) var(--s5);
+  color: var(--paper-2);
+  font-size: var(--fs-small);
+}

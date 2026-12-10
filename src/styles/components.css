@@ -1,0 +1,145 @@
+/* 通用件样式。类名一律 u- 前缀，避免和 lab 内部样式打架。 */
+
+/* ---------------------------------------------------------------- panel */
+.u-panel {
+  border: 1px solid var(--line);
+  background: var(--ink-800);
+  padding: var(--s5);
+}
+.u-panel + .u-panel {
+  margin-top: var(--s4);
+}
+
+/* 左侧 2px 语义色条：全站唯一的"这是一个特殊块"的信号 */
+.u-tone-plain {
+  border-left-color: var(--line-strong);
+}
+.u-tone-jade {
+  border-left: 2px solid var(--jade);
+}
+.u-tone-amber {
+  border-left: 2px solid var(--amber);
+}
+.u-tone-accent {
+  border-left: 2px solid var(--accent);
+}
+
+/* ---------------------------------------------------------------- callout */
+.u-callout {
+  border: 1px solid var(--line);
+  background: var(--ink-800);
+  padding: var(--s4) var(--s5);
+  margin: var(--s5) 0;
+}
+.u-callout-label {
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.18em;
+  color: var(--paper-3);
+  margin-bottom: var(--s2);
+}
+.u-callout-body > p + p {
+  margin-top: var(--s3);
+}
+.u-callout-body {
+  color: var(--paper-2);
+}
+.u-callout.u-tone-jade {
+  border-left: 2px solid var(--jade);
+}
+.u-callout.u-tone-amber {
+  border-left: 2px solid var(--amber);
+}
+.u-callout.u-tone-accent {
+  border-left: 2px solid var(--accent);
+}
+
+/* ---------------------------------------------------------------- badge */
+.u-badge {
+  display: inline-block;
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.08em;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--paper-3);
+  vertical-align: middle;
+}
+.u-badge-jade {
+  color: var(--jade);
+  border-color: var(--jade);
+}
+.u-badge-amber {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.u-badge-accent {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- keylist */
+.u-keylist {
+  list-style: none;
+  display: grid;
+  gap: var(--s3);
+}
+.u-keylist li {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  color: var(--paper-2);
+}
+.u-keylist-mark {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.55em;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------- table */
+.u-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+.u-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.u-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--paper-2);
+  background: var(--ink-700);
+  letter-spacing: 0.04em;
+}
+.u-table th,
+.u-table td {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.u-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- code */
+.u-code {
+  border: 1px solid var(--line);
+  background: var(--ink-800);
+  overflow-x: auto;
+}
+.u-code pre {
+  margin: 0;
+  padding: var(--s4);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--paper-2);
+}
+.u-code .is-dim {
+  color: var(--paper-4);
+}
+.u-code .is-hot {
+  color: var(--paper);
+}

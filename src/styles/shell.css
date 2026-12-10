@@ -1,0 +1,200 @@
+/* 外壳布局：顶栏固定、侧栏固定、内容区独立滚动。 */
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- 顶栏 */
+.shell-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  height: 56px;
+  padding: 0 var(--s5);
+  background: rgba(12, 13, 11, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex: 0 0 auto;
+}
+.shell-brand-mark {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+}
+.shell-brand-text {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+}
+
+.shell-tracks {
+  display: flex;
+  gap: 2px;
+}
+.shell-track {
+  padding: 4px 12px;
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
+  color: var(--paper-3);
+  border: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.shell-track:hover {
+  color: var(--paper);
+}
+.shell-track.is-on {
+  color: var(--paper);
+  border-color: var(--line-strong);
+}
+.shell-track-alt {
+  margin-left: var(--s3);
+  color: var(--amber);
+}
+.shell-track-alt.is-on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.shell-navtoggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--line-strong);
+  color: var(--paper-2);
+  padding: 4px 12px;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- 主体 */
+.shell-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  max-width: var(--maxw);
+  width: 100%;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* ---------------------------------------------------------------- 侧栏 */
+.shell-nav {
+  position: sticky;
+  top: 56px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding: var(--s5) var(--s4) var(--s6);
+  border-right: 1px solid var(--line);
+}
+
+.shell-nav-head {
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.16em;
+  color: var(--paper-3);
+  margin-bottom: var(--s4);
+}
+
+.shell-nav-list {
+  list-style: none;
+  display: grid;
+  gap: 1px;
+}
+
+.shell-navitem {
+  display: flex;
+  gap: var(--s2);
+  padding: 7px var(--s2);
+  font-size: var(--fs-small);
+  color: var(--paper-3);
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.shell-navitem:hover {
+  color: var(--paper-2);
+  background: var(--ink-800);
+}
+.shell-navitem.is-on {
+  color: var(--paper);
+  border-left-color: var(--accent);
+  background: var(--ink-800);
+}
+.shell-navitem-no {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--paper-4);
+  padding-top: 3px;
+}
+.shell-navitem.is-on .shell-navitem-no {
+  color: var(--accent);
+}
+.shell-navitem-title {
+  line-height: 1.5;
+}
+
+.shell-nav-foot {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s2);
+}
+.shell-navlink {
+  font-size: var(--fs-small);
+  color: var(--paper-3);
+  transition: color 0.2s;
+}
+.shell-navlink:hover {
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------- 内容 */
+.shell-main {
+  min-width: 0;
+  padding: var(--s6) var(--s6) var(--s8);
+}
+
+/* ---------------------------------------------------------------- 窄屏 */
+@media (max-width: 900px) {
+  .shell-tracks {
+    display: none;
+  }
+  .shell-navtoggle {
+    display: block;
+  }
+  .shell-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell-nav {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: var(--s4);
+    display: none;
+  }
+  .shell-nav.is-open {
+    display: block;
+  }
+  .shell-main {
+    padding: var(--s5) var(--s4) var(--s7);
+  }
+}
+
+/* 顶栏 logo 在窄屏也保留，标题省略 */
+@media (max-width: 380px) {
+  .shell-brand-text {
+    display: none;
+  }
+}
