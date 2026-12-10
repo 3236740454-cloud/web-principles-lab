@@ -57,6 +57,21 @@ interface QuestionBase {
   scenario: string;
   prompt: string;
   artifact?: Artifact;
+  /**
+   * 提示：指向"该看输出的哪一列"，不直接给答案。
+   * 原本不在契约里，题库先用交叉类型挂上去跑通了；这里补正，
+   * 免得题型类型收窄时把 hints 悄悄丢掉。
+   */
+  hints?: string[];
+
+  /**
+   * 出处：RFC 编号、MDN 词条、官方文档。
+   * 补题时四个 agent 各自用交叉类型挂了一遍，形状都是 { label, url } ——
+   * 这里统一收进契约，否则 QuizPage 拿到 Question 时看不见它，
+   * 学员做完题就看不到"这题的依据是哪份文档"。
+   */
+  sources?: { label: string; url: string }[];
+
   explain: {
     why: string;
     whyNot: ExplanationItem[];

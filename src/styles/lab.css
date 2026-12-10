@@ -149,7 +149,8 @@
 }
 .lab-ctl-hint {
   font-size: var(--fs-tiny);
-  color: var(--paper-4);
+  /* 这行是「这一帧在看什么」，学员要读它；用 paper-4 只有 3.4 : 1，提一档 */
+  color: var(--paper-3);
 }
 .lab-ctl-toggle {
   flex-direction: row;

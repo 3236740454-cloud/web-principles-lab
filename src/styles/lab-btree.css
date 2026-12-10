@@ -1,0 +1,347 @@
+/* L3 · B+ 树查找路径。前缀 .bt-，只作用于这个 lab。 */
+
+.bt-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4, 16px);
+  min-width: 0;
+  font-family: var(--font-mono);
+}
+
+/* ---------------------------------------------------------------- 表头 */
+
+.bt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2, 8px) var(--s4, 16px);
+  padding-bottom: var(--s3, 12px);
+  border-bottom: 1px solid var(--line, rgba(240, 235, 226, 0.12));
+}
+
+.bt-target {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--paper-2, rgba(240, 235, 226, 0.75));
+}
+
+.bt-target b {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--accent, #c8452d);
+  color: var(--paper, #f0ebe2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bt-head-path {
+  flex: 1 1 240px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+  word-break: break-all;
+}
+
+.bt-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+}
+
+.bt-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  border: 1px solid var(--line-strong, rgba(240, 235, 226, 0.26));
+}
+
+.bt-dot:first-child {
+  margin-left: 0;
+}
+
+.bt-dot.is-current {
+  border-color: var(--accent, #c8452d);
+  background: var(--accent, #c8452d);
+}
+
+.bt-dot.is-visited {
+  border-color: var(--amber, #dfa23d);
+  background: rgba(223, 162, 61, 0.35);
+}
+
+.bt-dot.is-ahead {
+  border-style: dashed;
+  border-color: var(--jade, #5e9c8b);
+}
+
+/* ---------------------------------------------------------------- 树 */
+
+.bt-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bt-level {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3, 12px);
+  padding: 5px 8px;
+  border-left: 2px solid transparent;
+}
+
+.bt-level.is-active {
+  border-left-color: var(--accent, #c8452d);
+  background: rgba(200, 69, 45, 0.06);
+}
+
+.bt-level-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--paper-2, rgba(240, 235, 226, 0.75));
+  white-space: nowrap;
+}
+
+.bt-level-label span {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+}
+
+.bt-level-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 3px;
+  scrollbar-width: thin;
+}
+
+/* ---------------------------------------------------------------- 节点 */
+
+.bt-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 54px;
+  max-width: 190px;
+  padding: 5px 9px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong, rgba(240, 235, 226, 0.26));
+  border-radius: 0;
+  background: rgba(240, 235, 226, 0.03);
+  color: var(--paper-2, rgba(240, 235, 226, 0.75));
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: border-color 120ms linear, background-color 120ms linear;
+}
+
+.bt-node.is-leaf {
+  border-bottom-width: 3px;
+  border-bottom-color: var(--jade, #5e9c8b);
+}
+
+.bt-node.is-visited {
+  border-color: var(--amber, #dfa23d);
+  color: var(--paper, #f0ebe2);
+  background: rgba(223, 162, 61, 0.12);
+}
+
+.bt-node.is-visited.is-leaf {
+  border-bottom-color: var(--amber, #dfa23d);
+}
+
+.bt-node.is-current {
+  border-color: var(--accent, #c8452d);
+  color: #fff5f0;
+  background: rgba(200, 69, 45, 0.18);
+  box-shadow: inset 0 0 0 1px var(--accent, #c8452d);
+}
+
+.bt-node.is-current.is-leaf {
+  border-bottom-color: var(--accent, #c8452d);
+}
+
+.bt-node.is-ahead {
+  border-style: dashed;
+  border-color: var(--jade, #5e9c8b);
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+}
+
+.bt-link {
+  flex: 0 0 14px;
+  height: 1px;
+  margin: 0 -2px;
+  border-top: 1px solid var(--line-strong, rgba(240, 235, 226, 0.26));
+  position: relative;
+}
+
+.bt-link::after {
+  content: '›';
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  font-size: 11px;
+  color: var(--line-strong, rgba(240, 235, 226, 0.26));
+}
+
+.bt-omit {
+  flex: 0 0 auto;
+  padding: 0 2px;
+  font-size: 10px;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- 当前节点键带 */
+
+.bt-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--s3, 12px) 0;
+  border-top: 1px solid var(--line, rgba(240, 235, 226, 0.12));
+  border-bottom: 1px solid var(--line, rgba(240, 235, 226, 0.12));
+}
+
+.bt-focus-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--paper-2, rgba(240, 235, 226, 0.75));
+}
+
+.bt-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.bt-cell {
+  min-width: 36px;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong, rgba(240, 235, 226, 0.26));
+  color: var(--paper, #f0ebe2);
+  text-align: center;
+}
+
+.bt-cell.is-hit {
+  border-color: var(--accent, #c8452d);
+  background: var(--accent, #c8452d);
+  color: #fff;
+  font-weight: 600;
+}
+
+.bt-gap {
+  width: 9px;
+  color: rgba(240, 235, 226, 0.24);
+  font-size: 9px;
+  line-height: 1;
+  text-align: center;
+}
+
+.bt-gap.is-chosen {
+  color: var(--accent, #c8452d);
+  font-size: 11px;
+}
+
+.bt-focus-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+}
+
+/* ---------------------------------------------------------------- 结论 */
+
+.bt-verdict {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--paper-2, rgba(240, 235, 226, 0.75));
+}
+
+.bt-verdict b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--paper, #f0ebe2);
+}
+
+.bt-stats {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+}
+
+.bt-stats li::before {
+  content: '— ';
+  color: var(--line-strong, rgba(240, 235, 226, 0.26));
+}
+
+/* ---------------------------------------------------------------- 控件 */
+
+/* .lab-ctl 默认可能是竖排；这里强制一行，读数贴在滑杆右边。 */
+.lab-ctl.bt-ctl {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s2, 8px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--paper-3, rgba(240, 235, 226, 0.46));
+  white-space: nowrap;
+}
+
+.lab-ctl.bt-ctl input[type='range'] {
+  width: 132px;
+  accent-color: var(--accent, #c8452d);
+  cursor: pointer;
+}
+
+.bt-ctl-value {
+  min-width: 4ch;
+  font-size: 11px;
+  color: var(--paper, #f0ebe2);
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .bt-level {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 4px;
+  }
+
+  .bt-level-label {
+    font-size: 10px;
+  }
+
+  .lab-ctl.bt-ctl input[type='range'] {
+    width: 96px;
+  }
+
+  .bt-verdict {
+    font-size: 14px;
+  }
+}

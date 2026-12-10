@@ -1,12 +1,44 @@
 import type { Question, Track, ContentChapter } from '../../contracts';
 import { webDns } from './web/dns';
+import { httpChapter } from './web/http';
+import { renderChapter } from './web/render';
+import { cacheChapter } from './web/cache';
+import { httpsChapter } from './web/https';
+import { tcpHandshake } from './tcp/handshake';
+import { tcpReliable } from './tcp/reliable';
+import { tcpCongestion } from './tcp/congestion';
+import { dbBtree } from './db/btree';
+import { dbLsm } from './db/lsm';
+import { dbIndex } from './db/index';
+import { dbTx } from './db/tx';
+import { siteQuestions } from './quiz/sites';
+import { webExtraQuestions } from './quiz/web-extra';
+import { dbStorageQuestions } from './quiz/db-storage';
+import { dbIndexTxQuestions } from './quiz/db-index-tx';
+import { tcpReliableQuestions } from './quiz/tcp-reliable';
 
 /**
  * 内容注册表。所有章节从这里汇总 —— 各 agent 只写自己的文件，
  * 由 lead 在这一个文件里登记（共享文件，按所有权契约只有 lead 能动）。
  */
 
-export const CHAPTERS: ContentChapter[] = [webDns];
+export const CHAPTERS: ContentChapter[] = [
+  // Web：一句话从地址栏走到屏幕上，五站
+  webDns,
+  httpChapter,
+  renderChapter,
+  cacheChapter,
+  httpsChapter,
+  // TCP：一条连接怎么建起来、怎么不出错、怎么在拥堵里活下来
+  tcpHandshake,
+  tcpReliable,
+  tcpCongestion,
+  // DB：数据量一大，结构为什么必须换
+  dbBtree,
+  dbLsm,
+  dbIndex,
+  dbTx,
+];
 
 export const TRACK_META: Record<Track, { label: string; short: string; blurb: string }> = {
   web: {
@@ -36,8 +68,20 @@ export function getChapter(id: string): ContentChapter | undefined {
   return CHAPTERS.find((c) => c.id === id);
 }
 
-/** 题库汇总。阶段 2 由 A8 的题目数组接进来。 */
-export const QUESTIONS: Question[] = [];
+/**
+ * 题库汇总。
+ *
+ * siteQuestions 是最初那批"真实网站工作表"；后面四批是补的 ——
+ * 内容 agent 和出题 agent 当时各写各的、没人约定题号词表，导致 18 处
+ * quizRefs 指向了不存在的题（registry.test.ts 会把这类断链直接判失败）。
+ */
+export const QUESTIONS: Question[] = [
+  ...siteQuestions,
+  ...webExtraQuestions,
+  ...dbStorageQuestions,
+  ...dbIndexTxQuestions,
+  ...tcpReliableQuestions,
+];
 
 export interface RegistryIssue {
   level: 'error' | 'warn';

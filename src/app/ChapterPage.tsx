@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { SectionRenderer } from '../core/renderer/SectionRenderer';
 import { KeyList } from '../core/ui/blocks';
+import { Inline } from '../core/inline';
 import { TRACK_META, chaptersOf, getChapter } from '../content/registry';
 import { getLab } from '../labs/registry';
 
@@ -58,7 +59,11 @@ export function ChapterPage() {
         </div>
       </header>
 
-      <blockquote className="chapter-hook">{chapter.hook}</blockquote>
+      {/* hook 和 pitfalls 是章级字段，不走 SectionRenderer，
+          所以也得自己套 Inline —— 否则内容里的 **粗体** 会原样显示成星号。 */}
+      <blockquote className="chapter-hook">
+        <Inline text={chapter.hook} />
+      </blockquote>
 
       <div className="chapter-body">
         {chapter.sections.map((s, i) => (
@@ -84,9 +89,15 @@ export function ChapterPage() {
         <div className="chapter-pitfalls">
           {chapter.pitfalls.map((p, i) => (
             <div key={i} className="chapter-pitfall">
-              <p className="chapter-pitfall-wrong">{p.wrong}</p>
-              <p className="chapter-pitfall-right">{p.right}</p>
-              <p className="chapter-pitfall-why">{p.why}</p>
+              <p className="chapter-pitfall-wrong">
+                <Inline text={p.wrong} />
+              </p>
+              <p className="chapter-pitfall-right">
+                <Inline text={p.right} />
+              </p>
+              <p className="chapter-pitfall-why">
+                <Inline text={p.why} />
+              </p>
             </div>
           ))}
         </div>

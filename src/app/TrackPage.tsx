@@ -1,10 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
 import type { Track } from '../../contracts';
 import { TRACK_META, chaptersOf } from '../content/registry';
+import { NotFound } from './NotFound';
 
 export function TrackPage() {
   const { track } = useParams<{ track: string }>();
-  const t = (track === 'tcp' || track === 'db' ? track : 'web') as Track;
+
+  // 不要静默回退到 web：地址写成 /questions 或打错字时，静默回退会让人以为
+  // "这个网址打开的就是 web 首页"，把真正的 404 藏起来。
+  if (track !== 'web' && track !== 'tcp' && track !== 'db') {
+    return <NotFound />;
+  }
+
+  const t = track as Track;
   const list = chaptersOf(t);
   const meta = TRACK_META[t];
 

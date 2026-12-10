@@ -1,0 +1,294 @@
+/* ==========================================================================
+   L5 · 浏览器一帧的生命周期
+   只画 RenderLab 的结构：结论行 / 图例 / 帧柱状图 / 每格说明。
+   所有颜色、间距、字号都走 tokens.css，圆角恒为 0。
+   ========================================================================== */
+
+.rd {
+  --rd-slot-w: 46px;
+  --rd-gap: 6px;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--paper-2);
+}
+
+/* --- 顶部结论 ------------------------------------------------------------ */
+
+.rd-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+.rd-verdict {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--paper);
+}
+
+.rd-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.rd-num.is-bad {
+  color: var(--danger);
+}
+
+.rd-num.is-good {
+  color: var(--ok);
+}
+
+.rd-meta {
+  margin: 0;
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.02em;
+  color: var(--paper-3);
+}
+
+/* --- 图例 ---------------------------------------------------------------- */
+
+.rd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+
+.rd-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-tiny);
+  color: var(--paper-3);
+  white-space: nowrap;
+}
+
+.rd-sw {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+}
+
+.rd-sw.is-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.rd-sw.is-late {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.rd-sw.is-dropped {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* 斜纹：被长任务吞掉的格子。和实心红区分开，因为它耗时为 0 */
+.rd-sw.is-swamped {
+  background-color: rgba(200, 69, 45, 0.18);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(200, 69, 45, 0.5) 0 2px,
+    transparent 2px 5px
+  );
+  border-color: var(--danger);
+}
+
+.rd-sw.is-line {
+  height: 0;
+  border: 0;
+  border-top: 1px dashed var(--amber);
+  background: none;
+}
+
+/* --- 帧柱状图 ------------------------------------------------------------ */
+
+.rd-plot {
+  position: relative;
+  height: 168px;
+  margin: var(--s5) 0 var(--s3);
+  width: max-content;
+  min-width: 100%;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.rd-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--rd-gap);
+  height: 100%;
+  padding: 0 var(--s1);
+}
+
+/* 每一格 = 一次 vsync 的机会 */
+.rd-slot {
+  position: relative;
+  flex: 0 0 var(--rd-slot-w);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-left: 1px dashed var(--line);
+  border-right: 1px dashed var(--line);
+  transition: outline-color 120ms linear;
+}
+
+/* 当前正在讲的那一格：加一道描边，别用动画强调，这块图要能"停帧"看 */
+.rd-slot.is-current {
+  outline: 2px solid var(--paper-2);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+.rd-bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--line-strong);
+}
+
+.rd-slot.is-idle .rd-bar {
+  background: var(--line-strong);
+}
+
+.rd-slot.is-ok .rd-bar {
+  background: var(--ok);
+}
+
+.rd-slot.is-late .rd-bar {
+  background: var(--amber);
+}
+
+.rd-slot.is-dropped .rd-bar {
+  background: var(--danger);
+}
+
+/* 被吞掉的格子：没有耗时，画成满帧高度的斜纹，表示"这一整格都废了" */
+.rd-slot.is-swamped .rd-bar {
+  background-color: rgba(200, 69, 45, 0.12);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(200, 69, 45, 0.5) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+/* --- 预算线 / 卡顿阈值线 ------------------------------------------------- */
+
+.rd-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.rd-line.is-budget {
+  border-top: 1px dashed rgba(223, 162, 61, 0.9);
+}
+
+.rd-line.is-jank {
+  border-top: 1px dashed var(--danger);
+}
+
+.rd-line-tag {
+  position: absolute;
+  right: 0;
+  top: -9px;
+  padding: 0 var(--s2);
+  background: var(--ink-900);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.rd-line-tag.is-budget {
+  background: var(--amber);
+  color: var(--ink-900);
+}
+
+.rd-line-tag.is-jank {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* --- 每格说明 ------------------------------------------------------------ */
+
+.rd-caps {
+  display: flex;
+  gap: var(--rd-gap);
+  padding: 0 var(--s1);
+  width: max-content;
+  min-width: 100%;
+}
+
+.rd-cap {
+  flex: 0 0 var(--rd-slot-w);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--s1);
+}
+
+.rd-cap-idx {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--paper-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-cap-ms {
+  font-family: var(--font-mono);
+  font-size: var(--fs-tiny);
+  color: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-cap.is-swamped .rd-cap-ms {
+  color: var(--danger);
+}
+
+.rd-cap.is-current .rd-cap-idx {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.rd-cap.is-current .rd-cap-ms {
+  font-weight: 600;
+}
+
+/* --- 窄屏 ---------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .rd {
+    --rd-slot-w: 38px;
+    --rd-gap: 4px;
+  }
+
+  .rd-plot {
+    height: 132px;
+  }
+
+  .rd-verdict {
+    font-size: 15px;
+  }
+
+  .rd-line-tag {
+    font-size: 9px;
+    line-height: 16px;
+    padding: 0 var(--s1);
+  }
+}

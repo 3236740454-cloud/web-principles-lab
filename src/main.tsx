@@ -9,7 +9,11 @@ import './styles/sections.css';
 import './styles/shell.css';
 import './styles/lab.css';
 import './styles/lab-handshake.css';
+import './styles/lab-waterfall.css';
+import './styles/lab-btree.css';
+import './styles/lab-render.css';
 import './styles/pages.css';
+import './styles/quiz.css';
 
 // 内容自检：引用不存在、来源缺失这类问题在开发时立刻喊出来，
 // 而不是等学员点开一个空页面。

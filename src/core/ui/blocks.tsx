@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Inline } from '../inline';
 
 export type Tone = 'plain' | 'jade' | 'amber' | 'accent';
 
@@ -42,7 +43,9 @@ export function KeyList({ items }: { items: string[] }) {
       {items.map((item, i) => (
         <li key={i}>
           <span className="u-keylist-mark" aria-hidden="true" />
-          <span>{item}</span>
+          <span>
+            <Inline text={item} />
+          </span>
         </li>
       ))}
     </ul>
