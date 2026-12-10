@@ -6,8 +6,9 @@
 
 每站都能自己动手：按一下，看下一帧；改一个数，看结构怎么变；做一道题，用真实的 `curl` 输出和抓包记录判断哪个环节出了问题。
 
-**在线地址**：https://`<你的用户名>`.github.io/web-principles-lab/
-（部署后把这一行换成真地址，学员点开就能用，不需要注册、不需要装东西。）
+**在线地址**：<https://3236740454-cloud.github.io/web-principles-lab/>
+
+学员点开就能用，不需要注册、不需要装东西，手机也能开。
 
 ---
 
@@ -103,13 +104,36 @@ src/
 
 ## 部署
 
-推到 `main` 就自动上线，不需要手动上传 `dist/`。
+线上跑的是 `gh-pages` 分支，GitHub Pages 直接托管里面的静态文件。改完内容发布一条命令：
 
-`.github/workflows/deploy.yml` 会做：装依赖 → 类型检查 → 单元测试 → 构建 → 发布到 GitHub Pages。任何一步失败都不会把坏版本发出去。
+```bash
+npm run deploy
+```
 
-仓库名改了也不用改代码：构建时的 `base` 跟着 `${{ github.event.repository.name }}` 走。
+它做三件事：跑 `build`（含 `tsc --noEmit`，类型不过就不发布）→ 把 `dist/` 在临时目录里做成一条 `gh-pages` 分支 → 推上去。当前工作区不受影响，也不需要手动整理 `dist/`。GitHub 收到后一分钟内重新发布。
 
-**第一次上线**需要手动开一次 Pages（只做一次）：仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+仓库名改了也不用改代码：`vite.config.ts` 的 `base` 是 `process.env.VITE_BASE ?? '/web-principles-lab/'`，构建前设一下 `VITE_BASE` 就行。
+
+### 为什么用分支而不是 Actions
+
+完整的 Actions 配置留在 `docs/actions-deploy.yml`。它比分支托管更严谨——推 `main` 就自动跑类型检查、单测、构建，坏版本发不出去——但启用它有个前置条件：**推送用的 token 必须有 `workflow` scope**。这台机器上存的是 OAuth App token，没有这个 scope，带 `.github/workflows/` 的提交会被 GitHub 拒收：
+
+```
+refusing to allow an OAuth App to create or update workflow
+`.github/workflows/deploy.yml` without `workflow` scope
+```
+
+以后换了有 `workflow` scope 的 token，把这个文件移回 `.github/workflows/deploy.yml`，再把仓库 **Settings → Pages → Source** 从「Deploy from a branch」改成「GitHub Actions」，就自动接管了。
+
+### 本机网络备注
+
+这台机器 `api.github.com` 通，但 `github.com:443` 的 DNS 解析结果不可达（返回到 `20.247.166.64`，连不上）。可用地址是 `140.82.114.4`，所以推送时要钉住 IP：
+
+```bash
+GIT_PUSH_RESOLVE=github.com:443:140.82.114.4 npm run deploy
+```
+
+同理，`git push` 也要加 `-c http.curloptResolve=github.com:443:140.82.114.4`。换一台网络正常的机器就不需要了。
 
 ## 技术栈
 
